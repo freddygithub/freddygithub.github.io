@@ -1,38 +1,31 @@
 <!doctype html>
-<html>
-
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>You're Invited</title>
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
-    <link rel="stylesheet" href="/resources/demos/style.css">
-    <script type="text/javascript" src="js/index.js"></script>
-    <script type="text/javascript" src="js/load.js"></script>
-    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
-    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Freddy Martinez, software engineer. Payments, commerce, and a pirate deckbuilder.">
+<title>Freddy Martinez | Freddy in Production</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script>
 </head>
-
 <body>
-    <div id="draggable" class="terminal">
-        <div id="data" onclick="editable();">
-            <p id="start">
-            </p>
-            <p id="command">
-                <script type="text/javascript">
-                    codetext();
-                </script>
-            </p>
-            <p id="editable" contenteditable="true" onkeyup="giveninput(event)"></p>
-
-            <script type="text/javascript">
-                editable();
-            </script>
-        </div>
-    </div>
+<header class="site-header"><a class="brand" href="#top"><span class="mark" aria-hidden="true">ƒ</span> Freddy in Production</a><nav aria-label="Main"><a href="#work">Work</a><a href="#demo">Live demo</a><a class="nav-resume" href="resume.html">Résumé</a></nav></header>
+<main id="top">
+<section class="hero shell" aria-labelledby="name">
+<div><p class="eyebrow"><span class="dot"></span> AVAILABLE FOR A GOOD TECHNICAL CONVERSATION</p>
+<h1 id="name">Freddy<br>Martinez<span>.</span></h1>
+<p class="intro">Software engineer building payment systems, commerce tools, and the occasional pirate game.</p>
+<div class="actions"><a class="primary" href="#work">Explore my work</a><a class="secondary" href="resume.html">View résumé</a></div></div>
+<aside class="terminal" aria-label="About Freddy"><div class="terminal-head"><i></i><i></i><i></i><span>freddy / profile</span></div><div class="terminal-body"><p class="prompt">$ whoami</p><dl><div><dt>role</dt><dd>Software Developer II</dd></div><div><dt>focus</dt><dd>Payments &amp; full-stack systems</dd></div><div><dt>location</dt><dd>St. Petersburg, FL</dd></div><div><dt>side quest</dt><dd>Tampa Bay Philosophy Club</dd></div></dl><p class="aside-note">// Resisting the urge to turn this site into a deckbuilder.</p></div></aside>
+</section>
+<section id="work" class="shell work"><h2>Selected work</h2>
+<div class="projects">
+<article><p class="tag">ECHELON FITNESS · PAYMENTS</p><h3>What happens after checkout?</h3><p>I’ve worked on Stripe subscriptions, payment authentication, and webhook-driven updates. The interesting part is keeping subscription state consistent when payments need another step.</p><details><summary>Engineering details</summary><p>My work has included Stripe PaymentIntents for initial invoices, 3D Secure authentication flows, and subscription schedules. The interactive demo below illustrates a related challenge using synthetic events.</p></details></article>
+<article><p class="tag">ECHELON FITNESS · COMMERCE</p><h3>Licenses across locations</h3><p>I’ve built pieces of a commercial platform that connects orders, licenses, customers, and locations, with pricing tied to SKUs and plans.</p><details><summary>Engineering details</summary><p>The work spans NestJS APIs, TypeORM, MySQL, and Liquibase. Explicit relationships between customers and locations help represent who has access where.</p></details></article>
+<article><p class="tag">INDEPENDENT GAME · GODOT</p><h3>Dead Man’s Deck</h3><p>A single-player pirate deckbuilder where the crew shares a deck. I built card effects, combat statuses, tooltips, and run stats.</p><details><summary>Game design details</summary><p>The shared deck makes each card play a decision about the whole crew. Combat tooltips explain effects such as grapple and evasion while you play.</p></details></article>
+</div></section>
+<section id="demo" class="shell demo"><div><p class="tag">INTERACTIVE DEMO</p><h2>The webhook that arrived twice</h2><p>Payment providers can retry an event. Send the same simulated event twice and see how a processor uses the event ID to apply the update once.</p><button class="primary" id="deliver">Deliver webhook twice</button> <button class="secondary" id="reset" disabled>Reset</button><p class="fine">Runs in your browser with sample data.</p></div><div class="terminal"><div class="terminal-head"><i></i><i></i><i></i><span>delivery log</span></div><div class="terminal-body"><p id="counts">0 deliveries · 0 updates</p><ol id="log" aria-live="polite"><li>Waiting for an event.</li></ol></div></div></section>
+</main>
+<footer class="shell"><span>Freddy Martinez · St. Petersburg, FL</span><a href="resume.html">Résumé</a></footer>
 </body>
-
 </html>
